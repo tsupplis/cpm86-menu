@@ -14,7 +14,7 @@ root = Path(__file__).resolve().parent.parent
 with tempfile.TemporaryDirectory(prefix="menu-runtime-") as folder:
     work = Path(folder)
     for name in ("menu.cmd", "msub.cmd", "mclean.cmd", "mcheck.cmd",
-                 "menu.dat", "menu1.dat", "menu2.dat", "batch.sub"):
+                 "menu.dat", "menu1.dat", "menu2.dat", "batch.sub", "apitest.cmd"):
         shutil.copy2(root / name, work / name)
 
     def run(program, *args, version="2.2"):
@@ -50,3 +50,23 @@ with tempfile.TemporaryDirectory(prefix="menu-runtime-") as folder:
     assert "Nothing written" in output, output
     assert not stack.exists()
     print("PASS: built menu parsers and MSUB dry run ([N] and [n)")
+
+    assert "PASS menu API" in run("apitest")
+    print("PASS: CP/M-86 menu.lib bounds and context lifetime")
+
+    output = run("menu", "absent.dat")
+    assert "No entries found in: ABSENT.DAT" in output and "\x1bv" in output and "\x1bm" in output, output
+    print("PASS: MENU restores wrapping and cursor on missing menu")
+
+    shutil.copy2(root / "tests/soak/bad.dat", work)
+    output = run("mcheck", "bad.dat")
+    assert "3 entries, 0 warnings, 11 errors" in output, output
+    print("PASS: MCHECK rejects invalid user-hop entries")
+
+    run("msub", "batch", "value")
+    records = stack.read_bytes()
+    assert len(records) == 256
+    for offset, command in ((0, b"DIR"), (128, b"HELLO VALUE")):
+        assert records[offset] == len(command)
+        assert records[offset + 1:offset + 1 + len(command)] == command
+    print("PASS: MSUB expands arguments and writes CCP records in reverse order")

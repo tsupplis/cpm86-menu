@@ -5,15 +5,12 @@ Related: [README.md](README.md) (syntax), [submit-flow.md](submit-flow.md)
 
 ## Automated checks
 
-`make test-local` runs host fault injection for legacy rollback and stack
-ordering, concurrent E/S/C and ! execution, repeated resident actions, pause,
-M/Back navigation, context restoration, nested priorities and command bounds.
-It also requires the existing terminal-output hash and console-call budget.
-
-`make test-runtime` builds all CMDs and runs emu2 smoke tests in a disposable
-directory: MSUB and MCLEAN reject non-2.2 versions without touching an empty
-stack; MCLEAN still deletes an empty stack on 2.2; sample menu parsing and MSUB
-`[N]` still work. emu2 does not verify real concurrent scheduling.
+`make test` runs the CP/M-86 binaries under emu2 in a disposable directory.
+It checks menu API bounds and context lifetime, console cleanup on a missing menu,
+menu-file diagnostics, MSUB argument expansion and submit record order,
+dry-run behavior, and MSUB/MCLEAN version guards. The scenarios below exercise
+live keyboard navigation, CCP command execution, user changes and scheduling
+on the named operating systems.
 
 ## Concurrent system validation
 
@@ -65,7 +62,7 @@ them. If a test lists `USER 4` under *Expected*, that is something you should
 
 ```sh
 make cpmtest.img        # builds the image and copies the test files into it
-./cpm86                 # starts pce: A: = cpm86.img (system), B: = cpmtest.img
+./cpm86                 # starts pce: A: = ref/cpm86-1.1.img (system), B: = cpmtest.img
 ```
 
 Files on the image (drive B:):
@@ -459,10 +456,6 @@ For a test that fails: the test ID, the lines you saw (copy the screen), and
 the answers of `DIR $$$.SUB` in user 0 and in the user that was the target.
 
 ## Reusable menu library regression
-
-`make test-local` also exercises `menu.lib`'s returned action IDs, independent
-contexts, retained selection, disabled Back/Cancel, bounds and console cleanup.
-The renderer's original `tests/screen.sha` checksum remains unchanged.
 
 Separate PCE validation passed with the actual CP/M-86 1.1 and CCP/M-86 3.1 images:
 

@@ -127,14 +127,11 @@ Link `menu.lib` before `util.lib`. The archive contains the selector/renderer
 library and retains its existing launcher/parser modules.
 
 ```sh
-make test-local
-make test-runtime
+make test
 ```
 
-Local regressions cover returned IDs, context independence, retained selection,
-flags, bounds, keyboard cleanup, existing launcher behavior and the original
-renderer byte-stream checksum. Runtime checks exercise the built CP/M commands
-in emu2. These targets do not launch PCE.
+The CP/M-86 API test links the shipped libraries and checks selection bounds,
+independent contexts, invalid definitions and closed handles under emu2.
 
 The demo and MENU quit/launch paths were also checked separately under actual
 CP/M-86 1.1 and CCP/M-86 3.1 in PCE; see [test.md](test.md).

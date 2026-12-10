@@ -1,4 +1,3 @@
-rom
 menu.lib
 **/*.bak
 **/$$$.sub
@@ -32,3 +31,6 @@ menu.lib
 **/.*.swp
 **/.D*
 local/**
+
+!/ref/*.img
+!/ref/*.bin

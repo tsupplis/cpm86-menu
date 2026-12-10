@@ -442,18 +442,19 @@ Requires the `cpm86-crossdev` toolchain (`aztec43_acc`).
 `mclean.cmd` is assembler, built with `cpm86_asm86` and `cpm86_gencmd` in the
 8080 model.
 
-The project also depends on the `util` library from
+This checkout includes the `util` library and headers from
 [cpm86-hacking](https://github.com/tsupplis/cpm86-hacking). The following
 files are taken from there and kept in this directory; they are not built here:
 
 | File | Purpose |
 |------|---------|
 | `util.lib` | Library linked into `menu.cmd`, `msub.cmd`, `mcheck.cmd` and `hello.cmd` |
-| `util.h`, `conio.h`, `debug.h`, `dirent.h`, `epoch.h`, `gfx.h`, `sub.h` | Headers used at compile time |
+| `util.h`, `conio.h`, `debug.h`, `dirent.h`, `gfx.h`, `sub.h` | Headers used at compile time |
 
 ```
 make          # builds menu.cmd, msub.cmd, mclean.cmd, mcheck.cmd and hello.cmd
-make test-local # host legacy/concurrent execution and screen-output checks
+make test      # exercise CP/M-86 commands and libraries under emu2
+make cpm86test # interactive PCE session with the 320 KiB test disk
 make test-runtime # built CMD version guards and parser checks (emu2)
 make dist     # msub.zip: the programs above, sample .dat/.sub files
 make clean    # removes all generated files
